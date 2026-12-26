@@ -24,3 +24,10 @@ export async function getMe(id) {
   );
   return rows[0];
 }
+
+export async function listUsers() {
+  const { rows } = await pool.query(
+    `select id, name, email, role, created_at FROM customer `,
+  );
+  return rows[0];
+}

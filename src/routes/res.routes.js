@@ -1,5 +1,6 @@
 import express from "express";
 import {
+  authenticate,
   checkEmail,
   checkId,
   checkPasswordLogIn,
@@ -24,5 +25,5 @@ router.post(
   checkPasswordsignUp,
   controller.register,
 );
-
+router.use(authenticate);
 router.get("/me", checkId, controller.getMe);

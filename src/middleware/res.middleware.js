@@ -1,11 +1,11 @@
 import { AppError } from "../util/AppError.js";
 import validator from "validator";
+import jwt from "jsonwebtoken";
 
 export function checkPasswordLogIn(req, res, next) {
-  console.log("pas");
-  const password = res.body?.password ?? "";
-  if (!password.trim() || typeof password !== "string")
-    throw new AppError("Invalid password or email", 403);
+  const password = req.body?.password ?? "";
+  console.log(password);
+  if (!password.trim()) throw new AppError("Invalid password or email", 403);
 
   next();
 }
@@ -42,4 +42,25 @@ export async function checkPasswordsignUp(req, res, next) {
   next();
 }
 
-export function authenticate(req, res, next) {}
+export function authenticate(req, res, next) {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith("Bearer "))
+    throw new AppError("No token provided", 401);
+
+  const [, token] = header.split(" ");
+  let playload;
+  try {
+    playload = jwt.verify(token, process.env.JWT_SECRET);
+  } catch {
+    throw new AppError("Invalid or Expired Token", 401);
+  }
+  req.user = playload;
+  next();
+}
+
+export function requireRole(role) {
+  return (req, res, next) => {
+    if (req.user.role !== role) throw new AppError("Forbiden", 403);
+  };
+  next();
+}

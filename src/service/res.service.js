@@ -5,10 +5,9 @@ import jwt from "jsonwebtoken";
 import { randomUUID } from "node:crypto";
 
 export async function logIn(email, password) {
-  console.log("heere");
   const user = (await repo.findByEmail(email)) ?? "";
   if (!user) throw new AppError("email or password are invalid", 401);
-  console.log("there");
+
   if (!bcrypt.compare(password, user.password))
     throw new AppError("email or password are invalid", 401);
 
@@ -25,7 +24,8 @@ export async function logIn(email, password) {
 export async function register(name, email, password) {
   const exist = await repo.findByEmail(email);
   if (exist) throw new AppError("email already exist", 401);
-  const user = await repo.register(name, email, password);
+  const hashedPassword = await bcrypt.hash(password, 10);
+  const user = await repo.register(name, email, hashedPassword);
   return user;
 }
 
@@ -34,3 +34,4 @@ export async function getMe(id) {
   if (!user) throw new AppError("this user does not exist", 404);
   return user;
 }
+
