@@ -11,3 +11,10 @@ export async function register(req, res) {
   const user = await service.register(name, email, password);
   return res.status(201).json(user);
 }
+
+export async function getMe(req,res){
+  const id = req.body?.id;
+  const user = await  service.getMe(id);
+  return res.status(200).json(user);
+  
+}

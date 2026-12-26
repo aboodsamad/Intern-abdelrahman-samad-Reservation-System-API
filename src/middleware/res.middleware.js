@@ -10,6 +10,12 @@ export function checkPasswordLogIn(req, res, next) {
   next();
 }
 
+export async function checkId(req, res, next) {
+  const id = req.body?.id ?? undefined;
+  if (!id || typeof id !== "number" || id < 0)
+    throw new AppError("Please Enter a Valid Id", 400);
+  next();
+}
 export function checkEmail(req, res, next) {
   const email = req.body?.email ?? "";
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -29,9 +35,11 @@ export function checkUsername(req, res, next) {
 
 export async function checkPasswordsignUp(req, res, next) {
   const password = req.body?.password ?? "";
-    console.log(password, " fdjkahg")
+  console.log(password, " fdjkahg");
   if (!validator.isStrongPassword(password, { minLength: 8 }))
     throw new AppError("Password is too weak", 400);
 
   next();
 }
+
+export function authenticate(req, res, next) {}

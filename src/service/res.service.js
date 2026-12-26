@@ -23,10 +23,14 @@ export async function logIn(email, password) {
 }
 
 export async function register(name, email, password) {
-  console.log("ser: ", name)
   const exist = await repo.findByEmail(email);
   if (exist) throw new AppError("email already exist", 401);
   const user = await repo.register(name, email, password);
   return user;
+}
 
+export async function getMe(id) {
+  const user = await repo.getMe(id);
+  if (!user) throw new AppError("this user does not exist", 404);
+  return user;
 }
