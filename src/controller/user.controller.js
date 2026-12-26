@@ -1,4 +1,4 @@
-import * as service from "../service/res.service.js";
+import * as service from "../service/user.service.js";
 
 export async function logIn(req, res) {
   const { email, password } = req.body ?? "";

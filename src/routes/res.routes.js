@@ -7,7 +7,7 @@ import {
   checkPasswordsignUp,
   checkUsername,
 } from "../middleware/res.middleware.js";
-import * as controller from "../controller/res.controller.js";
+import * as controller from "../controller/user.controller.js";
 export const router = express.Router();
 
 router.post(

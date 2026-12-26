@@ -61,6 +61,6 @@ export function authenticate(req, res, next) {
 export function requireRole(role) {
   return (req, res, next) => {
     if (req.user.role !== role) throw new AppError("Forbiden", 403);
-  };
   next();
+  };
 }
