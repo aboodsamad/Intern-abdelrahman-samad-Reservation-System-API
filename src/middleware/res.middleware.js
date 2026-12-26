@@ -1,4 +1,5 @@
 import { AppError } from "../util/AppError.js";
+import validator from "validator";
 
 export function checkPasswordLogIn(req, res, next) {
   console.log("pas");
@@ -10,8 +11,7 @@ export function checkPasswordLogIn(req, res, next) {
 }
 
 export function checkEmail(req, res, next) {
-  console.log("emial");
-  const email = res.body?.email ?? "";
+  const email = req.body?.email ?? "";
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email))
     throw new AppError("Invalid email or passwors", 403);
@@ -21,8 +21,17 @@ export function checkEmail(req, res, next) {
 
 export function checkUsername(req, res, next) {
   console.log("username");
-  const username = req.body?.username ?? "";
+  const username = req.body?.name ?? "";
   if (!username.trim() || typeof username !== "string")
     throw new AppError("please Enter valid username ", 404);
+  next();
+}
+
+export async function checkPasswordsignUp(req, res, next) {
+  const password = req.body?.password ?? "";
+    console.log(password, " fdjkahg")
+  if (!validator.isStrongPassword(password, { minLength: 8 }))
+    throw new AppError("Password is too weak", 400);
+
   next();
 }

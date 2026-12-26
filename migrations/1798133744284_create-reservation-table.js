@@ -22,7 +22,7 @@ export const up = (pgm) => {
       default: "user",
       check: "role IN ('admin', 'user')",
     },
-    create_at: {
+    created_at: {
       type: "timestamptz",
       notNull: true,
       default: pgm.func("now()"),

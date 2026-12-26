@@ -1,7 +1,13 @@
-import * as service from "../service/res.service.js"
+import * as service from "../service/res.service.js";
 
-export async function logIn(req,res){
-    const {email, password } = req.body ?? "";
-    const user = await service.logIn(email,password);
-    return res.status(200).json(user);
+export async function logIn(req, res) {
+  const { email, password } = req.body ?? "";
+  const user = await service.logIn(email, password);
+  return res.status(200).json(user);
+}
+
+export async function register(req, res) {
+  const { name, email, password } = req.body;
+  const user = await service.register(name, email, password);
+  return res.status(201).json(user);
 }
