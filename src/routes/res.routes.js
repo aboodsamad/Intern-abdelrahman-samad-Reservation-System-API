@@ -12,7 +12,6 @@ export const router = express.Router();
 
 router.post(
   "/login",
-  checkUsername,
   checkEmail,
   checkPasswordLogIn,
   controller.logIn,

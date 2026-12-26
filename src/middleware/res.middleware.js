@@ -4,7 +4,6 @@ import jwt from "jsonwebtoken";
 
 export function checkPasswordLogIn(req, res, next) {
   const password = req.body?.password ?? "";
-  console.log(password);
   if (!password.trim()) throw new AppError("Invalid password or email", 403);
 
   next();
@@ -26,7 +25,6 @@ export function checkEmail(req, res, next) {
 }
 
 export function checkUsername(req, res, next) {
-  console.log("username");
   const username = req.body?.name ?? "";
   if (!username.trim() || typeof username !== "string")
     throw new AppError("please Enter valid username ", 404);
@@ -35,7 +33,6 @@ export function checkUsername(req, res, next) {
 
 export async function checkPasswordsignUp(req, res, next) {
   const password = req.body?.password ?? "";
-  console.log(password, " fdjkahg");
   if (!validator.isStrongPassword(password, { minLength: 8 }))
     throw new AppError("Password is too weak", 400);
 

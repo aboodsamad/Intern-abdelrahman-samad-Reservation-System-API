@@ -12,9 +12,14 @@ export async function register(req, res) {
   return res.status(201).json(user);
 }
 
-export async function getMe(req,res){
-  const id = req.body?.id;
-  const user = await  service.getMe(id);
+export async function getMe(req, res) {
+  const id = req.user?.id;
+  const user = await service.getMe(id);
   return res.status(200).json(user);
-  
+}
+
+
+export async function listUsers(req, res) {
+  const users = await service.listUsers();
+  return res.status(200).json(users);
 }
