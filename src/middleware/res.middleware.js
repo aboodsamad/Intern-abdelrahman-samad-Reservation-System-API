@@ -40,6 +40,18 @@ export async function checkPasswordsignUp(req, res, next) {
   next();
 }
 
+export async function checkNumber(req, res, next) {
+  const number = req.body.number ?? -1;
+  if (number < 0) throw new AppError("Enter a valid table number", 400);
+  next();
+}
+
+export async function checkCapacity(req, res, next) {
+  const capacity = req.body.capacity ?? -1;
+  if (capacity < 0) throw new AppError("ENter a valid capacity", 400);
+  next();
+}
+
 export async function authenticate(req, res, next) {
   const header = req.headers.authorization;
   if (!header || !header.startsWith("Bearer "))
