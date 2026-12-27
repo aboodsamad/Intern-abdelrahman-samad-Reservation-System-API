@@ -25,11 +25,28 @@ export async function getMe(id) {
   return rows[0];
 }
 
-
-
 export async function listUsers() {
   const { rows } = await pool.query(
     `select id, name, email, role, created_at FROM customer `,
   );
   return rows;
+}
+
+export async function isRevoked(id) {
+  const { rowCount } = await pool.query(
+    `select 1 from revoked_token where jti = $1`,
+    [id],
+  );
+  return rowCount > 0;
+}
+
+export async function revokeToken(jti, expireAt) {
+  await pool.query(
+    `INSERT INTO revoked_token (jti, expire_at) VALUES ($1,$2)`,
+    [jti, expireAt],
+  );
+}
+
+export async function deleteExpiredToken() {
+  await pool.query(`DELETE FROM revoked_token WHERE expire_at < now()`);
 }

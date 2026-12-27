@@ -18,8 +18,15 @@ export async function getMe(req, res) {
   return res.status(200).json(user);
 }
 
-
 export async function listUsers(req, res) {
   const users = await service.listUsers();
   return res.status(200).json(users);
+}
+
+export async function logOut(req, res) {
+  const { jti, exp } = req.user;
+  await service.logOut(jti, exp);
+  return res
+    .status(200)
+    .json({ message: "you have been successfully loged out" });
 }

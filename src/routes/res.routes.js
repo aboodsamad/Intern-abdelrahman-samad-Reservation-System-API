@@ -10,12 +10,7 @@ import {
 import * as controller from "../controller/user.controller.js";
 export const router = express.Router();
 
-router.post(
-  "/login",
-  checkEmail,
-  checkPasswordLogIn,
-  controller.logIn,
-);
+router.post("/login", checkEmail, checkPasswordLogIn, controller.logIn);
 
 router.post(
   "/register",
@@ -26,3 +21,5 @@ router.post(
 );
 router.use(authenticate);
 router.get("/me", checkId, controller.getMe);
+
+router.post("/logout", controller.logOut);

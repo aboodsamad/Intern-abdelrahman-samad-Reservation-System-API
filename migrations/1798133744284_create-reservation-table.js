@@ -29,13 +29,15 @@ export const up = (pgm) => {
     },
   });
 
-  pgm.createTable("tables", {
-    number: "id",
-    capacity: { type: "integer", notNull: true },
-  });
+pgm.createTable("tables", {
+  id: "id",
+  number: { type: "integer", notNull: true, unique: true, check: "number > 0" },
+  capacity: { type: "integer", notNull: true },
+});
 
   pgm.createTable("reservations", {
-    cutomer_id: {
+    id: { type: "id" },
+    customer_id: {
       type: "integer",
       notNull: true,
       references: "customer",
@@ -49,14 +51,29 @@ export const up = (pgm) => {
     },
 
     party_size: { type: "integer", notNull: true },
-    start_time: { type: "timestamp", notNull: true },
-    end_time: { type: "timestamp", notNull: true },
+    start_time: { type: "timestamptz", notNull: true },
+    end_time: { type: "timestamptz", notNull: true },
     status: {
       type: "text",
       notNull: true,
-      defautl: "confirmed",
+      default: "confirmed",
       check: "status IN ('confirmed', 'canceled')",
     },
+  });
+
+  pgm.createTable("revoked_token", {
+    jti: { type: "text", primaryKey: true },
+    expire_at: { type: "timestamptz", notNull: true },
+  });
+
+  pgm.addConstraint("tables", "capacity_positive", {
+    check: "capacity > 0",
+  });
+  pgm.addConstraint("reservations", "party_size_positive", {
+    check: "party_size > 0",
+  });
+  pgm.addConstraint("reservations", "end_after_start", {
+    check: "end_time > start_time",
   });
 };
 
@@ -68,5 +85,6 @@ export const up = (pgm) => {
 export const down = (pgm) => {
   (pgm.dropTable("reservations"),
     pgm.dropTable("tables"),
-    pgm.dropTable("customer"));
+    pgm.dropTable("customer"),
+    pgm.dropTable("revoked_token"));
 };

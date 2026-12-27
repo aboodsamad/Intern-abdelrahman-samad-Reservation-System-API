@@ -1,6 +1,7 @@
 import { AppError } from "../util/AppError.js";
 import validator from "validator";
 import jwt from "jsonwebtoken";
+import { isRevoked } from "../repo/user.repo.js";
 
 export function checkPasswordLogIn(req, res, next) {
   const password = req.body?.password ?? "";
@@ -39,7 +40,7 @@ export async function checkPasswordsignUp(req, res, next) {
   next();
 }
 
-export function authenticate(req, res, next) {
+export async function authenticate(req, res, next) {
   const header = req.headers.authorization;
   if (!header || !header.startsWith("Bearer "))
     throw new AppError("No token provided", 401);
@@ -51,6 +52,9 @@ export function authenticate(req, res, next) {
   } catch {
     throw new AppError("Invalid or Expired Token", 401);
   }
+
+  if (await isRevoked(playload.jti))
+    throw new AppError("Invalid or Expired Token", 401);
   req.user = playload;
   next();
 }
@@ -58,6 +62,6 @@ export function authenticate(req, res, next) {
 export function requireRole(role) {
   return (req, res, next) => {
     if (req.user.role !== role) throw new AppError("Forbiden", 403);
-  next();
+    next();
   };
 }

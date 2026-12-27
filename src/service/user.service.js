@@ -35,8 +35,13 @@ export async function getMe(id) {
   return user;
 }
 
-export async function listUsers(){
-    const users = await repo.listUsers();
-    if(users.length == 0 ) throw new AppError("there is no users", 200);
-    return users;
+export async function listUsers() {
+  const users = await repo.listUsers();
+  if (users.length == 0) throw new AppError("there is no users", 200);
+  return users;
+}
+
+export async function logOut(jti, expire_at) {
+  await repo.revokeToken(jti, new Date(expire_at * 1000));
+  await repo.deleteExpiredToken();
 }
