@@ -10,11 +10,14 @@ export function checkPasswordLogIn(req, res, next) {
   next();
 }
 
-export async function checkId(req, res, next) {
-  const id = req.body?.id ?? undefined;
-  if (!id || typeof id !== "number" || id < 0)
-    throw new AppError("Please Enter a Valid Id", 400);
-  next();
+export function checkId(id_name) {
+  return (req, res, next) => {
+    const id = req.body[id_name] ?? undefined;
+    console.log(id);
+    if (!id || typeof id !== "number" || id < 0)
+      throw new AppError("Please Enter a Valid Id", 400);
+    next();
+  };
 }
 export function checkEmail(req, res, next) {
   const email = req.body?.email ?? "";
@@ -32,7 +35,7 @@ export function checkUsername(req, res, next) {
   next();
 }
 
-export async function checkPasswordsignUp(req, res, next) {
+export function checkPasswordsignUp(req, res, next) {
   const password = req.body?.password ?? "";
   if (!validator.isStrongPassword(password, { minLength: 8 }))
     throw new AppError("Password is too weak", 400);
@@ -40,16 +43,12 @@ export async function checkPasswordsignUp(req, res, next) {
   next();
 }
 
-export async function checkNumber(req, res, next) {
-  const number = req.body.number ?? -1;
-  if (number < 0) throw new AppError("Enter a valid table number", 400);
-  next();
-}
-
-export async function checkCapacity(req, res, next) {
-  const capacity = req.body.capacity ?? -1;
-  if (capacity < 0) throw new AppError("ENter a valid capacity", 400);
-  next();
+export function checkNumbers(number_name) {
+  return (req, res, next) => {
+    const number = req.body[number_name] ?? -1;
+    if (number < 0) throw new AppError("Enter a valid table number", 400);
+    next();
+  };
 }
 
 export async function authenticate(req, res, next) {
@@ -76,4 +75,13 @@ export function requireRole(role) {
     if (req.user.role !== role) throw new AppError("Forbiden", 403);
     next();
   };
+}
+
+export function checkREservationTime(req, res, next) {
+  const { start_time, end_time } = req.body;
+  const start = new Date(start_time).getTime();
+  const end = new Date(end_time).getTime();
+  if (!start || !end || start < Date.now() || start > end || start == end)
+    throw new AppError("Please enter a valid reservation time ", 400);
+  next();
 }

@@ -3,11 +3,14 @@ import {
   authenticate,
   checkEmail,
   checkId,
+  checkNumbers,
   checkPasswordLogIn,
   checkPasswordsignUp,
+  checkREservationTime,
   checkUsername,
 } from "../middleware/res.middleware.js";
 import * as controller from "../controller/user.controller.js";
+import * as tableController from "../controller/tables.controller.js";
 export const router = express.Router();
 
 router.post("/login", checkEmail, checkPasswordLogIn, controller.logIn);
@@ -20,6 +23,17 @@ router.post(
   controller.register,
 );
 router.use(authenticate);
-router.get("/me", checkId, controller.getMe);
+router.get("/me", checkId("id"), controller.getMe);
 
 router.post("/logout", controller.logOut);
+router.post(
+  "/reservation/add",
+  checkId("customer_id"),
+  checkId("table_id"),
+  checkNumbers("party_size"),
+  checkREservationTime,
+  tableController.reserveTable,
+);
+
+
+router.get("/reservation/list", tableController.listReservations);

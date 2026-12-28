@@ -50,3 +50,4 @@ export async function revokeToken(jti, expireAt) {
 export async function deleteExpiredToken() {
   await pool.query(`DELETE FROM revoked_token WHERE expire_at < now()`);
 }
+

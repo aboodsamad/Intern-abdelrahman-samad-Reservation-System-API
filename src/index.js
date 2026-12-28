@@ -3,10 +3,12 @@ import express from "express";
 import { AppError } from "./util/AppError.js";
 import { router } from "./routes/res.routes.js";
 import {adminRouter} from "./routes/admin.routes.js";
+import { checkId } from "./middleware/res.middleware.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(express.json());
+
 
 app.use("/res", router);
 app.use("/admin", adminRouter);
@@ -22,3 +24,4 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ error: "Internal server error" });
 });
 app.listen(PORT, () => console.log(`http:localhost:${PORT}`));
+ 

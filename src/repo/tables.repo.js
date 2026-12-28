@@ -1,13 +1,52 @@
-import {pool} from "./pg.repo.js";
+import { pool } from "./pg.repo.js";
 
 export async function addTables(number, capacity) {
   const { rows } = await pool.query(
-    `INSERT INTO tables (number, capacity)  values ($1,$2) RETURNING *`, [number, capacity]
+    `INSERT INTO tables (number, capacity)  values ($1,$2) RETURNING *`,
+    [number, capacity],
   );
   return rows[0];
 }
 
-export async function listTables(){
-  const {rows} = await pool.query(`SELECT * FROM tables`);
+export async function listTables() {
+  const { rows } = await pool.query(`SELECT * FROM tables`);
+  return rows;
+}
+
+export async function reserveTable(
+  customer_id,
+  table_id,
+  party_size,
+  start_time,
+  end_time,
+) {
+  const { rows } = await pool.query(
+    `INSERT INTO reservations
+       (customer_id, table_id, party_size, start_time, end_time)
+     SELECT $1, $2, $3, $4, $5
+     FROM tables
+     WHERE id = $2
+       AND capacity >= $3
+       AND NOT EXISTS (
+         SELECT 1 FROM reservations
+         WHERE table_id = $2
+           AND status = 'confirmed'
+           AND start_time < $5
+           AND end_time > $4
+       )
+     RETURNING *`,
+    [customer_id, table_id, party_size, start_time, end_time],
+  );
+  return rows[0];
+}
+
+export async function listReservations() {
+  const { rows } = await pool.query(
+    `SELECT c.name, t.number, r.party_size, r.start_time, r.end_time,r.status
+    FROM reservations r
+    JOIN customer c ON c.id = r.customer_id
+    JOIN tables t ON t.id = r.table_id
+    `,
+  );
   return rows;
 }
