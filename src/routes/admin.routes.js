@@ -8,3 +8,4 @@ adminRouter.use(authenticate, requireRole("admin"));
 
 adminRouter.get("/users", controller.listUsers);
 adminRouter.post("/table/add",checkNumber, checkCapacity, tableController.addTable);
+adminRouter.get("/table/list",tableController.listTables);

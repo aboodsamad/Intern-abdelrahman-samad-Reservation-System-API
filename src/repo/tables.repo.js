@@ -6,3 +6,8 @@ export async function addTables(number, capacity) {
   );
   return rows[0];
 }
+
+export async function listTables(){
+  const {rows} = await pool.query(`SELECT * FROM tables`);
+  return rows;
+}
