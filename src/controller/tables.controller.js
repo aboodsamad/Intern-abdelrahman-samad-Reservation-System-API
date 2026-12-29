@@ -24,3 +24,15 @@ export async function listReservations(req,res){
   const reservations = await tableService.listReservations();
   return res.status(200).json(reservations);
 }
+
+export async function listReservedTableForDay(req,res){
+  const {id, start_time} = req.body;
+  const tableTime = await tableService.listReservedTableForDay(id, start_time);
+  return res.status(200).json(tableTime);
+}
+
+export async function listAvailableTablesTime(req,res){
+  const day = req.body.start_time;
+  const tablesTime = tableService.listAvailableTablesTime(day);
+  return res.status(200).json(tablesTime);
+}

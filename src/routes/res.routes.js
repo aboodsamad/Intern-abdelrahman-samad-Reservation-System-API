@@ -1,6 +1,7 @@
 import express from "express";
 import {
   authenticate,
+  checkDate,
   checkEmail,
   checkId,
   checkNumbers,
@@ -22,7 +23,7 @@ router.post(
   checkPasswordsignUp,
   controller.register,
 );
-router.use(authenticate);
+// router.use(authenticate);
 router.get("/me", checkId("id"), controller.getMe);
 
 router.post("/logout", controller.logOut);
@@ -35,5 +36,14 @@ router.post(
   tableController.reserveTable,
 );
 
-
 router.get("/reservation/list", tableController.listReservations);
+router.get(
+  "/table/reservedtime",
+  checkDate,
+  tableController.listReservedTableForDay,
+);
+router.get(
+  "/reservation/alltables",
+  checkDate,
+  tableController.listAvailableTablesTime,
+);

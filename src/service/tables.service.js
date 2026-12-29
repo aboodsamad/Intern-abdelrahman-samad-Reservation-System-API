@@ -1,4 +1,3 @@
-
 import * as tableRepo from "../repo/tables.repo.js";
 import { AppError } from "../util/AppError.js";
 
@@ -36,9 +35,46 @@ export async function reserveTable(
   return reservation;
 }
 
-
-export async function listReservations(){
+export async function listReservations() {
   const reservations = await tableRepo.listReservations();
-  if(reservations.length === 0) throw new AppError("there is no reservations", 200);
+  if (reservations.length === 0)
+    throw new AppError("there is no reservations", 200);
   return reservations;
+}
+export async function listReservedTableForDay(id, day) {
+  const tableTime = await tableRepo.listReservedTableForDay(id, day);
+
+  return findGaps(tableTime, day);
+}
+
+export async function listAvailableTablesTime(day) {
+  const tables = await tableRepo.listTables();
+  const reservations = await tableRepo.listReservationsADay(day);
+  let gaps = tables.map((table) => ({
+    table_number: table.number,
+    free: findGaps(
+      reservations.filter((t) => t.id === table.id),
+      day,
+    ),
+  }));
+
+  console.log("the tables free time");
+  console.log(JSON.stringify(gaps, null, 2));
+  return gaps;
+}
+
+function findGaps(reservations, day) {
+  let gaps = [];
+  let freeFrom = new Date(`${day}T10:00:00+02:00`);
+  const close = new Date(`${day}T23:00:00+02:00`);
+  for (const reservation of reservations) {
+    if (freeFrom < reservation.start_time) {
+      gaps.push({ from: freeFrom, to: reservation.start_time });
+    }
+    freeFrom = reservation.end_time;
+  }
+  if (freeFrom < close) {
+    gaps.push({ from: freeFrom, to: close });
+  }
+  return gaps;
 }

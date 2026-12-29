@@ -8,7 +8,6 @@ export async function findByEmail(emial) {
 }
 
 export async function register(name, email, password) {
-  console.log("repo: ", name);
   const { rows } = await pool.query(
     `INSERT INTO customer (name , email, password) VALUES ($1,$2,$3) 
      RETURNING id, name, email, role, created_at`,
