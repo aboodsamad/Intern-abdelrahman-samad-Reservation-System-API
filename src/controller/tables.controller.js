@@ -33,6 +33,6 @@ export async function listReservedTableForDay(req,res){
 
 export async function listAvailableTablesTime(req,res){
   const day = req.body.start_time;
-  const tablesTime = tableService.listAvailableTablesTime(day);
+  const tablesTime = await tableService.listAvailableTablesTime(day);
   return res.status(200).json(tablesTime);
 }

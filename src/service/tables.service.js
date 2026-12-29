@@ -58,9 +58,8 @@ export async function listAvailableTablesTime(day) {
     ),
   }));
 
-  console.log("the tables free time");
-  console.log(JSON.stringify(gaps, null, 2));
-  return gaps;
+  console.log(JSON.stringify({date: day, gaps}, null, 2));
+  return {date: day, gaps};
 }
 
 function findGaps(reservations, day) {
@@ -76,5 +75,12 @@ function findGaps(reservations, day) {
   if (freeFrom < close) {
     gaps.push({ from: freeFrom, to: close });
   }
-  return gaps;
+  return gaps.map((g) => ({ from: toTime(g.from), to: toTime(g.to) }));
 }
+
+const toTime = (date) =>
+  date.toLocaleTimeString("en-GB", {
+    timeZone: "Asia/Beirut",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
