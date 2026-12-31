@@ -81,7 +81,7 @@ export function checkREservationTime(req, res, next) {
   const day = new Date(start_time).toLocaleDateString("en-CA", {
     timeZone: "Asia/Beirut",
   });
-  const opening = new Date(`${day}T08:00:00+02:00`).getTime();
+  const opening = new Date(`${day}T10:00:00+02:00`).getTime();
   const closing = new Date(`${day}T23:00:00+02:00`).getTime();
 
   const start = new Date(start_time).getTime();

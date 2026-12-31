@@ -54,3 +54,9 @@ router.delete(
   checkId("reservation_id"),
   tableController.cancelReservation,
 );
+
+router.get(
+  "/reservation/user/reservation",
+  checkId("customer_id"),
+  tableController.listUserReservations,
+);

@@ -43,3 +43,9 @@ export async function cancelReservation(req,res){
   const reservation = await tableService.cancelResservation(reservation_id, id);
   return res.status(201).json(reservation);
 }
+
+export async function listUserReservations(req,res){
+  const {customer_id} = req.body;
+  const reservations = await tableService.listUserReservations(customer_id);
+  return res.status(200).json(reservations);
+}

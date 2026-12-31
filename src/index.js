@@ -25,7 +25,7 @@ app.use((err, req, res, next) => {
   if (err.code === "23P01")
     return res
       .status(409)
-      .json({ error: "This table is already booked for that time" });
+      .json({ error: "this table is already booked for that time" });
   console.log(err);
   return res.status(500).json({ error: "Internal server error" });
 });

@@ -98,3 +98,17 @@ export async function cancelReservation(reservation_id, cutomer_id) {
   );
   return rows[0];
 }
+
+export async function listUserReservations(costumer_id) {
+  console.log(costumer_id);
+  const { rows } = await pool.query(
+    `SELECT c.name, t.number, r.party_size, r.start_time, r.end_time, r.status
+    FROM reservations r
+    JOIN customer c ON c.id = r.customer_id
+    JOIN tables t ON t.id = r.table_id
+    where r.customer_id = $1    
+    `,
+    [costumer_id],
+  );
+  return rows;
+}

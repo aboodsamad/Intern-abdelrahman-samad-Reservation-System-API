@@ -1,5 +1,6 @@
 import * as tableRepo from "../repo/tables.repo.js";
 import { AppError } from "../util/AppError.js";
+import { atBeirut, toTime, toDay } from "../util/time.helper.js";
 
 export async function addTables(number, capacity) {
   const table = await tableRepo.addTables(number, capacity);
@@ -64,8 +65,8 @@ export async function listAvailableTablesTime(day) {
 
 function findGaps(reservations, day) {
   let gaps = [];
-  let freeFrom = new Date(`${day}T10:00:00+02:00`);
-  const close = new Date(`${day}T23:00:00+02:00`);
+  let freeFrom = atBeirut(day, `10:00:00`);
+  const close = atBeirut(day, `23:00:00`);
   for (const reservation of reservations) {
     if (freeFrom < reservation.start_time) {
       gaps.push({ from: freeFrom, to: reservation.start_time });
@@ -78,13 +79,6 @@ function findGaps(reservations, day) {
   return gaps.map((g) => ({ from: toTime(g.from), to: toTime(g.to) }));
 }
 
-const toTime = (date) =>
-  date.toLocaleTimeString("en-GB", {
-    timeZone: "Asia/Beirut",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-
 export async function cancelResservation(reservation_id, customer_id) {
   const reservation = await tableRepo.cancelReservation(
     reservation_id,
@@ -95,10 +89,23 @@ export async function cancelResservation(reservation_id, customer_id) {
       "this reservation does not exist or it is already canceled",
       404,
     );
-  const day = reservation.start_time.toLocaleDateString("en-CA", {
-    timeZone: "ASIA/BEIRUT",
-  });
+  const day = toDay(reservation.start_time);
   reservation.start_time = toTime(reservation.start_time);
   reservation.end_time = toTime(reservation.end_time);
   return { day, ...reservation };
+}
+
+export async function listUserReservations(costumer_id) {
+  const reservations = await tableRepo.listUserReservations(costumer_id);
+  if (reservations.length === 0)
+    throw new AppError("there is no reservation yet", 200);
+  return reservations.map((r) => ({
+    name: r.name,
+    number: r.number,
+    party_size: r.party_size,
+    day: toDay(r.start_time),
+    start_time: toTime(r.start_time),
+    end_time: toTime(r.end_time),
+    status: r.status,
+  }));
 }
