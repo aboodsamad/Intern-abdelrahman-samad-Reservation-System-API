@@ -78,16 +78,29 @@ export function requireRole(role) {
 
 export function checkREservationTime(req, res, next) {
   const { start_time, end_time } = req.body ?? "";
+  const day = new Date(start_time).toLocaleDateString("en-CA", {
+    timeZone: "Asia/Beirut",
+  });
+  const opening = new Date(`${day}T08:00:00+02:00`).getTime();
+  const closing = new Date(`${day}T23:00:00+02:00`).getTime();
+
   const start = new Date(start_time).getTime();
   const end = new Date(end_time).getTime();
-  if (!start || !end || start < Date.now() || start > end || start == end)
+  if (
+    !start ||
+    !end ||
+    start < Date.now() ||
+    start >= end ||
+    start >= end ||
+    start < opening ||
+    end > closing
+  )
     throw new AppError("Please enter a valid reservation time ", 400);
   next();
 }
 
-
 export function checkDate(req, res, next) {
-  const { start_time } = req.body;  
+  const { start_time } = req.body;
 
   const isFormat = /^\d{4}-\d{2}-\d{2}$/.test(start_time);
   const parsed = new Date(start_time);

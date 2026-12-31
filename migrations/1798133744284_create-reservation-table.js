@@ -29,11 +29,16 @@ export const up = (pgm) => {
     },
   });
 
-pgm.createTable("tables", {
-  id: "id",
-  number: { type: "integer", notNull: true, unique: true, check: "number > 0" },
-  capacity: { type: "integer", notNull: true },
-});
+  pgm.createTable("tables", {
+    id: "id",
+    number: {
+      type: "integer",
+      notNull: true,
+      unique: true,
+      check: "number > 0",
+    },
+    capacity: { type: "integer", notNull: true },
+  });
 
   pgm.createTable("reservations", {
     id: { type: "id" },
@@ -74,6 +79,13 @@ pgm.createTable("tables", {
   });
   pgm.addConstraint("reservations", "end_after_start", {
     check: "end_time > start_time",
+  });
+  pgm.createExtension("btree_gist", { ifNotExists: true });
+  pgm.addConstraint("reservations", "time_overlap", {
+    exclude: `USING gist (
+      table_id WITH =,
+      tstzrange(start_time, end_time) WITH &&
+    ) WHERE (status = 'confirmed')`,
   });
 };
 

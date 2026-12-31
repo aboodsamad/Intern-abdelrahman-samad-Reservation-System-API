@@ -47,3 +47,10 @@ router.get(
   checkDate,
   tableController.listAvailableTablesTime,
 );
+
+router.use(authenticate);
+router.delete(
+  "/reservation/cancel",
+  checkId("reservation_id"),
+  tableController.cancelReservation,
+);

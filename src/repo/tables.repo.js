@@ -72,9 +72,29 @@ export async function listReservationsADay(day) {
     FROM reservations r
     JOIN customer c ON c.id = r.customer_id
     JOIN tables t ON t.id = r.table_id
-    where r.start_time :: date = $1
+    WHERE r.start_time :: date = $1 
+    AND r.status = 'confirmed'
+    ORDER BY r.start_time
     `,
     [day],
   );
   return rows;
+}
+
+export async function cancelReservation(reservation_id, cutomer_id) {
+  const { rows } = await pool.query(
+    `
+    UPDATE reservations r
+    SET status = 'canceled'
+    FROM tables t, customer c 
+    WHERE r.id = $1 
+    AND r.status = 'confirmed'
+    AND c.id = $2
+    AND r.customer_id = $2
+    AND t.id = r.table_id
+    RETURNING c.name, t.number, r.start_time, r.end_time, r.party_size, r.status 
+    `,
+    [reservation_id, cutomer_id],
+  );
+  return rows[0];
 }

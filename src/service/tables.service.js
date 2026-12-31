@@ -58,8 +58,8 @@ export async function listAvailableTablesTime(day) {
     ),
   }));
 
-  console.log(JSON.stringify({date: day, gaps}, null, 2));
-  return {date: day, gaps};
+  console.log(JSON.stringify({ date: day, gaps }, null, 2));
+  return { date: day, gaps };
 }
 
 function findGaps(reservations, day) {
@@ -84,3 +84,21 @@ const toTime = (date) =>
     hour: "2-digit",
     minute: "2-digit",
   });
+
+export async function cancelResservation(reservation_id, customer_id) {
+  const reservation = await tableRepo.cancelReservation(
+    reservation_id,
+    customer_id,
+  );
+  if (!reservation)
+    throw new AppError(
+      "this reservation does not exist or it is already canceled",
+      404,
+    );
+  const day = reservation.start_time.toLocaleDateString("en-CA", {
+    timeZone: "ASIA/BEIRUT",
+  });
+  reservation.start_time = toTime(reservation.start_time);
+  reservation.end_time = toTime(reservation.end_time);
+  return { day, ...reservation };
+}
