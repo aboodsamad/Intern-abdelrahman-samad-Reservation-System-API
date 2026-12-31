@@ -8,7 +8,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(express.json());
 
-app.use("/res", router);
+app.use("/user", router);
 app.use("/admin", adminRouter);
 
 app.use((req, res) => {

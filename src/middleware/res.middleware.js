@@ -45,7 +45,11 @@ export function checkPasswordsignUp(req, res, next) {
 export function checkNumbers(number_name) {
   return (req, res, next) => {
     const number = req.body[number_name] ?? -1;
-    if (number < 0) throw new AppError("Enter a valid table number", 400);
+    if (number < 0)
+      throw new AppError(
+        "Enter a valid number {table_number or party_size}",
+        400,
+      );
     next();
   };
 }
