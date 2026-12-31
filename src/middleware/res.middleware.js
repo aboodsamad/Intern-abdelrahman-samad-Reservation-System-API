@@ -10,6 +10,7 @@ export function checkPasswordLogIn(req, res, next) {
   next();
 }
 
+
 export function checkId(id_name) {
   return (req, res, next) => {
     const id = req.body[id_name] ?? undefined;
@@ -80,6 +81,8 @@ export function requireRole(role) {
   };
 }
 
+
+
 export function checkREservationTime(req, res, next) {
   const { start_time, end_time } = req.body ?? "";
   const day = new Date(start_time).toLocaleDateString("en-CA", {
@@ -104,15 +107,15 @@ export function checkREservationTime(req, res, next) {
 }
 
 export function checkDate(req, res, next) {
-  const { start_time } = req.body;
+  const { date } = req.body;
 
-  const isFormat = /^\d{4}-\d{2}-\d{2}$/.test(start_time);
-  const parsed = new Date(start_time);
+  const isFormat = /^\d{4}-\d{2}-\d{2}$/.test(date);
+  const parsed = new Date(date);
 
   if (
     !isFormat ||
     Number.isNaN(parsed.getTime()) ||
-    !parsed.toISOString().startsWith(start_time)
+    !parsed.toISOString().startsWith(date)
   )
     throw new AppError("Date must be a valid YYYY-MM-DD", 400);
 

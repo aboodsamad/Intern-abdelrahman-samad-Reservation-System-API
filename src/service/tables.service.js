@@ -59,7 +59,7 @@ export async function listAvailableTablesTime(day) {
     ),
   }));
 
-  console.log(JSON.stringify({ date: day, gaps }, null, 2));
+
   return { date: day, gaps };
 }
 

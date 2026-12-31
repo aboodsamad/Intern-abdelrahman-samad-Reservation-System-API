@@ -9,6 +9,7 @@ import {
   checkPasswordsignUp,
   checkREservationTime,
   checkUsername,
+  
 } from "../middleware/res.middleware.js";
 import * as controller from "../controller/user.controller.js";
 import * as tableController from "../controller/tables.controller.js";
@@ -30,7 +31,6 @@ router.post("/logout", controller.logOut);
 
 router.post(
   "/reservation/add",
-  checkId("customer_id"),
   checkId("table_id"),
   checkNumbers("party_size"),
   checkREservationTime,
@@ -47,8 +47,7 @@ router.delete(
   tableController.cancelReservation,
 );
 router.get(
-  "/reservation/user/reservation",
-  checkId("customer_id"),
+  "/reservation/user/list",  
   tableController.listUserReservations,
 );
 
