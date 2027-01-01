@@ -106,7 +106,8 @@ export async function listUserReservations(costumer_id) {
     FROM reservations r
     JOIN customer c ON c.id = r.customer_id
     JOIN tables t ON t.id = r.table_id
-    where r.customer_id = $1    
+    where r.customer_id = $1   
+    ORDERD BY r.start_time  
     `,
     [costumer_id],
   );

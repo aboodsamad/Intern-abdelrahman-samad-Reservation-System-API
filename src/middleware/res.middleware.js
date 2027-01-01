@@ -29,7 +29,7 @@ export function checkEmail(req, res, next) {
 
 export function checkUsername(req, res, next) {
   const username = req.body?.name ?? "";
-  if (!username.trim() || typeof username !== "string")
+  if (typeof username !== "string" || !username.trim())
     throw new AppError("please Enter valid username ", 404);
   next();
 }
@@ -94,7 +94,6 @@ export function checkREservationTime(req, res, next) {
     !start ||
     !end ||
     start < Date.now() ||
-    start >= end ||
     start >= end ||
     start < opening ||
     end > closing
