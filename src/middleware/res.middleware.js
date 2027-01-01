@@ -10,7 +10,6 @@ export function checkPasswordLogIn(req, res, next) {
   next();
 }
 
-
 export function checkId(id_name) {
   return (req, res, next) => {
     const id = req.body[id_name] ?? undefined;
@@ -46,7 +45,7 @@ export function checkPasswordsignUp(req, res, next) {
 export function checkNumbers(number_name) {
   return (req, res, next) => {
     const number = req.body[number_name] ?? -1;
-    if (number < 0)
+    if (!Number.isInteger(number) || number <= 0)
       throw new AppError(
         "Enter a valid number {table_number or party_size}",
         400,
@@ -81,15 +80,13 @@ export function requireRole(role) {
   };
 }
 
-
-
 export function checkREservationTime(req, res, next) {
   const { start_time, end_time } = req.body ?? "";
   const day = new Date(start_time).toLocaleDateString("en-CA", {
     timeZone: "Asia/Beirut",
   });
-  const opening = new Date(`${day}T10:00:00+02:00`).getTime();
-  const closing = new Date(`${day}T23:00:00+02:00`).getTime();
+  const opening = atBeirut(day, "10:00:00").getTime();
+  const closing = atBeirut(day, "23:00:00").getTime();
 
   const start = new Date(start_time).getTime();
   const end = new Date(end_time).getTime();

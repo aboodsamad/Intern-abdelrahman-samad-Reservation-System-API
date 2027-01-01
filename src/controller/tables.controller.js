@@ -29,8 +29,8 @@ export async function listReservations(req, res) {
 }
 
 export async function listReservedTableForDay(req, res) {
-  const { id, date } = req.body;
-  const tableTime = await tableService.listReservedTableForDay(id, date);
+  const { table_id, date } = req.body;
+  const tableTime = await tableService.listReservedTableForDay(table_id, date);
   return res.status(200).json(tableTime);
 }
 

@@ -25,7 +25,7 @@ router.post(
 );
 
 router.use(authenticate);
-router.get("/me", checkId("id"), controller.getMe);
+router.get("/me", controller.getMe);
 
 router.post("/logout", controller.logOut);
 
@@ -54,5 +54,6 @@ router.get(
 router.get(
   "/table/reservedtime",
   checkDate,
+  checkId("table_id"),
   tableController.listReservedTableForDay,
 );
